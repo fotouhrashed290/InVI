@@ -1,0 +1,259 @@
+.hidden {
+    visibility: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.left-section {
+    width: 50%;
+    background-color: #ffffff;
+    color: #333333;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 2px solid #e0e0e0;
+}
+
+.left-section h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-top: 0.2rem;
+    margin-bottom: 1.2rem;
+    color: #0b4f6c;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.3rem;
+}
+
+.questions table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.questions td {
+    padding: 0.8rem 0.6rem;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.questions td:first-child {
+    width: 55%;
+    color: #1e3a5f;
+    font-size: 0.95rem;
+}
+
+.questions td:last-child {
+    width: 45%;
+}
+
+.questions tr:last-child td {
+    border-bottom: none;
+}
+
+/* Style rows with colspan="2" - parameter titles */
+.questions td[colspan="2"] {
+    background-color: #1e3a5f;
+    color: white;
+}
+
+.questions strong {
+    color: #ffb347;
+    font-size: 1.1rem;
+    display: block;
+    margin: 5px 0 2px;
+}
+
+.questions select {
+    width: 100%;
+    padding: 0.45rem 0.5rem;
+    background: #ffffff;
+    color: #1e3a5f;
+    border: 1px solid #b0c4de;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.questions select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.questions select option {
+    background: #ffffff;
+    color: #1e3a5f;
+}
+
+button, label, input {
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+}
+
+button {
+    background: #2e5f7a;
+    border: none;
+    color: white;
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 0.8rem;
+    border: 1px solid #5790b0;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1f4b63;
+}
+
+label {
+    color: #1e3a5f;
+    margin-left: 1rem;
+    font-weight: 600;
+}
+
+input {
+    background: #ffffff;
+    border: 1px solid #b0c4de;
+    color: #1e3a5f;
+    padding: 0.4rem 0.8rem;
+    border-radius: 30px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Right panel */
+.frame {
+    width: 50%;
+    background: #ffffff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    height: 100vh;
+    border-left: 1px solid #e0e0e0;
+}
+
+/* Color layers (g, y, r) - behind the base image */
+.layer {
+    position: absolute;
+    width: 90%;
+    max-width: 550px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+    z-index: 5;  /* Lower z-index to appear behind base image */
+    object-fit: contain;
+    visibility: hidden;
+}
+
+/* Base image - now in front of color layers */
+.base-image {
+    position: absolute;
+    width: 90%;
+    max-width: 550px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;  /* Higher z-index than layers to appear in front */
+    pointer-events: none;
+    opacity: 1;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+/* Circles - highest z-index to appear above everything */
+.circle {
+    position: absolute;
+    bottom: 29%;
+    right: 45.5%;
+    width: 65px;
+    height: 65px;
+    background: transparent;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #0b1f2c;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0);
+    border: none;  /* Removed the white border */
+}
+
+.efactor-circle {
+    right: 25%;
+    background: transparent;
+    border: none;  /* Removed the white border */
+}
+
+.bar {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    visibility: hidden;
+    z-index: 15;  /* Between layers and circles */
+}
+
+/* Footer text styling */
+.questions td[style*="padding-top:1.2rem"] {
+    color: #666666 !important;
+    background-color: #f9f9f9 !important;
+}
+
+.questions td[style*="padding-top:1.2rem"] span {
+    color: #0066cc !important;
+}
+
+@media print {
+    body {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        background: white;
+    }
+
+    .left-section, .frame {
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none;
+        box-shadow: none;
+    }
+
+    button {
+        display: none !important;
+    }
+}

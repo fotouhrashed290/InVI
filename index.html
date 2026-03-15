@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InVI · innovation assessment</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- External libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="left-section">
+  <h1>💡 InVI · innovation metrics</h1>
+  <div class="questions">
+        <table id="quizTable">
+            <!-- 1. SAMPLING · representative icon: 🧴 (sample container) -->
+            <tr><td colspan="2"><strong><span class="section-icon">🧴</span> 1. Sampling · stage weight 4</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for sampling</td>
+                <td>
+                    <select name="sampling" onchange="handleQuestionChange(1, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel technique (First‑time principle or instrument)</option>
+                        <option value="9">Novel material (First prepared)</option>
+                        <option value="8">Novel method (Known technique and materials, new procedures or conditions)</option>
+                        <option value="7">Novel application (Unintended application)</option>
+                        <option value="6">New technique (incremental change in an existing technique or using a technique published within the last three years)</option>
+                        <option value="5">New material (incremental change in existing material or using a material published within the last three years)</option>
+                        <option value="4">New method (incremental change in an existing method or using a method published within the last three years)</option>
+                        <option value="3">New application (Well‑known technique and material, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- 2. TRANSPORTATION · representative icon: 🚛 (delivery truck) -->
+            <tr><td colspan="2"><strong><span class="section-icon">🚛</span> 2. Transportation · stage weight 2</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for transportation</td>
+                <td>
+                    <select name="transport" onchange="handleQuestionChange(2, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel technique (First‑time preservation or transport principle)</option>
+                        <option value="9">Novel material (First prepared, e.g., new container coating preventing adsorption)</option>
+                        <option value="8">Novel method (Known containers and temperatures, new procedures or conditions)</option>
+                        <option value="7">Novel application (Unintended application)</option>
+                        <option value="6">New technique (incremental change in an existing technique or using a technique published within the last three years)</option>
+                        <option value="5">New material (incremental change in existing material or using a material published within the last three years)</option>
+                        <option value="4">New method (incremental change in an existing method or using a method published within the last three years)</option>
+                        <option value="3">New application (Well‑known technique and material, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- 3. STORAGE · representative icon: 🧊 (ice cube / cold storage) -->
+            <tr><td colspan="2"><strong><span class="section-icon">🧊</span> 3. Storage · stage weight 2</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for storage</td>
+                <td>
+                    <select name="storage" onchange="handleQuestionChange(3, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel technique (First‑time principle or instrument)</option>
+                        <option value="9">Novel material (First prepared, e.g., new cryoprotectant)</option>
+                        <option value="8">Novel method (Known storage systems with new procedures)</option>
+                        <option value="7">Novel application (Unintended application)</option>
+                        <option value="6">New technique (incremental change in an existing technique or using a technique published within the last three years)</option>
+                        <option value="5">New material (incremental change in existing material or using a material published within the last three years)</option>
+                        <option value="4">New method (incremental change in an existing method or using a method published within the last three years)</option>
+                        <option value="3">New application (Well‑known technique and material, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- 4. SAMPLE PREPARATION · representative icon: ⚗️ (alembic / lab prep) -->
+            <tr><td colspan="2"><strong><span class="section-icon">⚗️</span> 4. Sample preparation · stage weight 5</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for sample preparation</td>
+                <td>
+                    <select name="prep" onchange="handleQuestionChange(4, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel technique (First‑time principle or instrument)</option>
+                        <option value="9">Novel material (First prepared, e.g., new extraction sorbent)</option>
+                        <option value="8">Novel method (Known instruments or reagents, new procedures)</option>
+                        <option value="7">Novel application (Unintended application)</option>
+                        <option value="6">New technique (incremental change in an existing technique or using a technique published within the last three years)</option>
+                        <option value="5">New material (incremental change in existing material or using a material published within the last three years)</option>
+                        <option value="4">New method (incremental change in an existing method or using a method published within the last three years)</option>
+                        <option value="3">New application (Well‑known technique and material, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- 5. ANALYSIS (measurement) · representative icon: 📈 (chart with upward trend) -->
+            <tr><td colspan="2"><strong><span class="section-icon">📈</span> 5. Analysis (Measurement) · stage weight 5</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for analysis</td>
+                <td>
+                    <select name="analysis" onchange="handleQuestionChange(5, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel technique (First‑time analytical principle or instrument)</option>
+                        <option value="9">Novel material (First prepared, e.g., new column chemistry or electrode coating)</option>
+                        <option value="8">Novel method (Known instrument or reagents, new procedures or parameters)</option>
+                        <option value="7">Novel application (Unintended application)</option>
+                        <option value="6">New technique (incremental change in an existing technique or using a technique published within the last three years)</option>
+                        <option value="5">New material (incremental change in existing material or using a material published within the last three years)</option>
+                        <option value="4">New method (incremental change in an existing method or using a method published within the last three years)</option>
+                        <option value="3">New application (Well‑known technique and material, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- 6. WASTE DISPOSAL · representative icon: 🗑️ (waste bin) -->
+            <tr><td colspan="2"><strong><span class="section-icon">🗑️</span> 6. Waste disposal · stage weight 3</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for waste disposal</td>
+                <td>
+                    <select name="waste" onchange="handleQuestionChange(6, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel technique (First‑time principle or instrument for waste treatment)</option>
+                        <option value="9">Novel material (First prepared biodegradable neutralizer or absorbent)</option>
+                        <option value="8">Novel method (Known disposal equipment with new procedures)</option>
+                        <option value="7">Novel application (Unintended application)</option>
+                        <option value="6">New technique (incremental change in an existing technique or using a technique published within the last three years)</option>
+                        <option value="5">New material (incremental change in existing material or using a material published within the last three years)</option>
+                        <option value="4">New method (incremental change in an existing method or using a method published within the last three years)</option>
+                        <option value="3">New application (Well‑known technique and material, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- 7. ASSESSMENT (data analysis/interpretation) · representative icon: ⏱️ (cognitive / assessment) -->
+            <tr><td colspan="2"><strong><span class="section-icon">⏱️</span> 7. Assessment (Data analysis / interpretation) · stage weight 3</strong></td></tr>
+            <tr>
+                <td>Select the innovation level for assessment</td>
+                <td>
+                    <select name="assessment" onchange="handleQuestionChange(7, this.value)">
+                        <option value="-1" selected>— choose —</option>
+                        <option value="10">Novel framework or assessment dimension</option>
+                        <option value="9">Novel Metric (to assess one of the well‑known dimensions)</option>
+                        <option value="8">Novel method (first time software or web‑application of a known metric)</option>
+                        <option value="7">Novel application (Unintended application of existing computational tools)</option>
+                        <option value="6">New assessment dimension (incremental change in an existing dimension or using a principle published within the last three years)</option>
+                        <option value="5">New metric (incremental change in an existing metric or using a metric published in the last few years)</option>
+                        <option value="4">New method (incremental change in an existing tool or using a tool published in the last three years)</option>
+                        <option value="3">New application (Well‑known principle and metric, not recent)</option>
+                        <option value="0">Not Applicable</option>
+                    </select>
+                </td>
+            </tr>
+      <!-- Footer -->
+      <tr><td colspan="2" style="padding-top:1.2rem; font-size:0.8rem; color:#666666;">This application is for research purposes.<br>For any inquiries, please consult Prof. Dr. Fotouh R. Mansour (<span style="color:#0066cc;">Fotouhrashed@pharm.tanta.edu.eg</span>).<br>Cite this work as: XXXXXXXXXXXXX. <span style="color:#0066cc;">doi:XXXXXXXXXX</span>.</td></tr>
+    </table>
+
+    <!-- Action buttons -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 1.5rem;">
+      <button onclick="printPage()">📄 Print as PDF</button>
+      <button onclick="printRightFrame()">🖼️ Export Right Frame</button>
+      <label for="solventName"><strong>Solvent:</strong></label>
+      <input type="text" id="solventName" placeholder="Enter solvent name" style="flex: 1 1 180px;" />
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="frame" id="resultFrame">
+  <!-- Parameter 1: Sampling -->
+  <img src="ggg1.png" class="layer ggg1" />
+  <img src="gg1.png" class="layer gg1" />
+  <img src="g1.png" class="layer g1" />
+  <img src="y1.png" class="layer y1" />
+  <img src="yy1.png" class="layer yy1" />
+  <img src="yyy1.png" class="layer yyy1" />
+  <img src="r1.png" class="layer r1" />
+  <img src="rr1.png" class="layer rr1" />
+  <img src="b1.png" class="layer b1" />
+  
+  <!-- Parameter 2: Transportation -->
+  <img src="ggg2.png" class="layer ggg2" />
+  <img src="gg2.png" class="layer gg2" />
+  <img src="g2.png" class="layer g2" />
+  <img src="y2.png" class="layer y2" />
+  <img src="yy2.png" class="layer yy2" />
+  <img src="yyy2.png" class="layer yyy2" />
+  <img src="r2.png" class="layer r2" />
+  <img src="rr2.png" class="layer rr2" />
+  <img src="b2.png" class="layer b2" />
+
+  
+  <!-- Parameter 3: Storage -->
+   <img src="ggg3.png" class="layer ggg3" />
+  <img src="gg3.png" class="layer gg3" />
+  <img src="g3.png" class="layer g3" />
+  <img src="y3.png" class="layer y3" />
+  <img src="yy3.png" class="layer yy3" />
+  <img src="yyy3.png" class="layer yyy3" />
+  <img src="r3.png" class="layer r3" />
+  <img src="rr3.png" class="layer rr3" />
+  <img src="b3.png" class="layer b3" />
+
+  
+  <!-- Parameter 4: Sample preparation -->
+   <img src="ggg4.png" class="layer ggg4" />
+  <img src="gg4.png" class="layer gg4" />
+  <img src="g4.png" class="layer g4" />
+  <img src="y4.png" class="layer y4" />
+  <img src="yy4.png" class="layer yy4" />
+  <img src="yyy4.png" class="layer yyy4" />
+  <img src="r4.png" class="layer r4" />
+  <img src="rr4.png" class="layer rr4" />
+  <img src="b4.png" class="layer b4" />
+
+  
+  <!-- Parameter 5: Analysis -->
+  <img src="ggg5.png" class="layer ggg5" />
+  <img src="gg5.png" class="layer gg5" />
+  <img src="g5.png" class="layer g5" />
+  <img src="y5.png" class="layer y5" />
+  <img src="yy5.png" class="layer yy5" />
+  <img src="yyy5.png" class="layer yyy5" />
+  <img src="r5.png" class="layer r5" />
+  <img src="rr5.png" class="layer rr5" />
+  <img src="b5.png" class="layer b5" />
+
+  
+  <!-- Parameter 6: Waste disposal -->
+  <img src="ggg6.png" class="layer ggg6" />
+  <img src="gg6.png" class="layer gg6" />
+  <img src="g6.png" class="layer g6" />
+  <img src="y6.png" class="layer y6" />
+  <img src="yy6.png" class="layer yy6" />
+  <img src="yyy6.png" class="layer yyy6" />
+  <img src="r6.png" class="layer r6" />
+  <img src="rr6.png" class="layer rr6" />
+  <img src="b6.png" class="layer b6" />
+
+  
+  <!-- Parameter 7: Assessment -->
+  <img src="ggg7.png" class="layer ggg7" />
+  <img src="gg7.png" class="layer gg7" />
+  <img src="g7.png" class="layer g7" />
+  <img src="y7.png" class="layer y7" />
+  <img src="yy7.png" class="layer yy7" />
+  <img src="yyy7.png" class="layer yyy7" />
+  <img src="r7.png" class="layer r7" />
+  <img src="rr7.png" class="layer rr7" />
+  <img src="b7.png" class="layer b7" />
+
+  
+  
+  <!-- Base border - now with highest z-index to appear in front -->
+  <img src="borders.png" class="base-image" />
+
+  <!-- Circles - now with even higher z-index to appear above base image -->
+  <div class="circle" id="pointsCircle">0</div>
+  <div class="circle efactor-circle hidden" id="efactorCircle">0</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
